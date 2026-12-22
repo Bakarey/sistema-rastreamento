@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistema de Rastreamento</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header><h1>Sistema de Rastreamento</h1><span id="status"></span></header>
+
+  <form id="login" class="cartao">
+    <label for="senha">Senha do painel</label>
+    <input id="senha" type="password" required>
+    <button>Entrar</button>
+  </form>
+
+  <main id="painel" hidden>
+    <aside>
+      <form id="cadastro" class="cartao">
+        <label for="nome">Novo dispositivo</label>
+        <input id="nome" maxlength="60" placeholder="Ex.: Carro da empresa" required>
+        <button>Cadastrar</button>
+      </form>
+      <ul id="lista"></ul>
+    </aside>
+    <section>
+      <div id="mapa"></div>
+      <div class="cartao">
+        <h2>Histórico de posições</h2>
+        <div class="rolagem">
+          <table>
+            <thead><tr><th>Data e hora</th><th>Latitude</th><th>Longitude</th><th>Precisão</th></tr></thead>
+            <tbody id="historico"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="painel.js"></script>
+</body>
+</html>
